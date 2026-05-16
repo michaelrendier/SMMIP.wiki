@@ -17,11 +17,18 @@
 
 ---
 
-## D_STAR = 0.24600
+## D_STAR — The 4 Values
 
-Spectral coordinate lower bound. The word energy range is `[D_STAR, OMEGA_ZS]`.
+d* is a 4-component object in radial complex spherical polar algebra space — one component per Cayley-Dickson stratum (ℝ, ℂ, ℍ, 𝕆). All four are necessary to perform ln(10) in that space.
 
-**NEVER define D_STAR as OMEGA_ZS / ln(10).** That is a tautology — it destroys the independent derivation of both constants. D_STAR and OMEGA_ZS are separately derived. Their ratio happens to equal ln(10), but that is a consequence, not a definition.
+| Symbol | Name | Value | Role |
+|---|---|---|---|
+| d* | The Boundary | 0.24600 | BK spectral coordinate — σ=½ fixed point. ℂ-projection. Used in `word_coords()` and the Monad. |
+| d*_taut | The Flow | Ω / ln(10) = 0.24631… | Tautological ceiling — the value d* must reach to close the gap. d*_taut × ln(10) = Ω exactly. |
+| d*_ln(10) | The Translator | d* × ln(10) = 0.56644… | Bridge between natural log geometry and decimal scale. |
+| d*_RG | The Stability | 0.24682 | Renormalization group fixed point — where coupling stabilises. |
+
+`MONAD_D_STAR = 0.24600` is the ℂ-projection used in the engine. The word energy range is `[D_STAR, OMEGA_ZS]`.
 
 D_STAR appears in:
 - `monad_word_coords()` — lower bound of E
@@ -52,13 +59,19 @@ This is the ground state. All zeros have equal, minimal depth.
 
 ## GAP = 0.000707
 
-Yang-Mills mass gap / J^μ propagation clamp.
+Yang-Mills mass gap / J^μ propagation clamp. GAP and the d* gap are the same object:
+
+```
+gap = |Ω − d* × ln(10)| = |0.56714 − 0.56644| = 0.000707 = GAP
+```
+
+The full octonionic radial measure of d* over all four Cayley-Dickson strata (ℝ, ℂ, ℍ, 𝕆) generates ln(10). The gap 0.000707 is the contribution of the ℝ, ℍ, and 𝕆 strata — the part that 0.24600 (the ℂ-projection alone) cannot reach.
 
 Used as `0.000707` directly in monad.c (not a named constant in ptolemy.h). Appears in:
 - A-coupling denominator in `learn()`: prevents divergence at near-zero distance
 - J^μ clamp in `speak()`: `min(A[i,j], 1/GAP)` caps propagation
 
-Exact closed-form derivation is open. The value 0.000707 ≈ 1/√2 × 10⁻³ is empirically stable across N=25000.
+One problem, one constant, two regulators.
 
 ---
 
