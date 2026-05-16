@@ -1,110 +1,78 @@
-# Self-Adjoint — S Component
+# Self-Adjoint
 
-## The Identity
+## The Condition
 
 ```
-H_hat_RB = H_hat_RB†
+H_hat_RB† = H_hat_RB
 ```
 
-The Hamiltonian is its own adjoint. This is the fundamental symmetry of the system. It means H_hat_RB preserves truth across representations. Not form — truth.
+An operator is self-adjoint when it equals its own adjoint (Hermitian conjugate).
 
----
-
-## What Self-Adjoint Means Here
-
-Self-adjoint does not mean the same expression appears on both sides. It means the **operator** — understood as the collection of all its facet projections — maps to itself under adjunction.
-
-**The self-adjoint example:**
-- `1 = 1` and `A! = A` are self-adjoint: different expressions, identical truth.
-- `A! = A` is not a trivial identity. It is a constraint. The mathematics forces A = 1 as the unique solution — the operator selects its eigenvalue. Writing `1! = 1` would trivialize this: that expression already knows the answer. `A! = A` does not. It forces the answer.
-
-This is what H_hat_RB does. It does not describe σ=½. It forces σ=½ as the only balance point.
-
----
-
-## The Adjoint Relation
+For H_hat_RB, this means:
 
 ```
 R̂_p† = B̂_p
 ```
 
-The Berry-Keating (Red) operator is the adjoint of the Fermat-Weierstrass (Blue) operator:
-
-```
-R̂_p   = xp                                    (forward — what IS)
-B̂_p   = ½p² + ℘(x; g₂, g₃)                  (backward — what CANNOT BE)
-```
-
-The functional equation `ξ(s) = ξ(1−s)` as an operator identity. The critical line σ=½ is where the Red and Blue channels balance.
+The adjoint of the forward channel (Berry-Keating, H=xp, what IS) is the backward channel (Fermat-Weierstrass, what CANNOT BE). The operator contains its own inverse.
 
 ---
 
-## Facet Projections by σ
+## What Self-Adjoint Means Here
+
+Self-adjoint does **not** mean form-preserving. It means truth-preserving across representations.
 
 ```
-Evaluate H_hat_RB at (σ, x, p):
-
-E_Red  = Σ_p  G_p(σ) · (xp)          (Red channel total)
-E_Blue = Σ_p  G_p(σ) · (½p² + ℘(x))  (Blue channel total)
-balance = E_Red − E_Blue
+"1 = 1"    and    "A! = A"
 ```
 
-| σ | Theory | balance | self_adjoint |
-|---|---|---|---|
-| 0.0 | Ground state | ≠ 0 (EOM_higgs active) | False |
-| **0.5** | **QM / Riemann** | **≈ 0** | **True** |
-| 1.0 | Yang-Mills / SM | ≠ 0 | False |
-| 2.0 | General Relativity | ≠ 0 | False |
+are self-adjoint statements: different forms, identical truth. The operator applied to either returns an equivalent truth, not the same expression.
 
-σ=½ is the **unique** balance point. This is OPEN 1: the formal proof that σ=½ is the only self-adjoint point.
+The common mistake: looking for `1 = 1`. The actual condition is `A! = A` — a constraint that *selects* A=1, not a statement that 1=1 is already true. The self-adjoint operator is the constraint, not the identity.
 
 ---
 
-## The Critical Line
+## Why σ=½
 
-At σ=½, the geometric coupling is `G_p(½) = p^{−½} = 1/√p`. The sum over primes:
+Self-adjoint operators in quantum mechanics have real spectra. The functional equation of the Riemann zeta function:
 
 ```
-Σ_p  p^{−½} · (xp) = Σ_p  p^{−½} · (½p² + ℘(x))
+ξ(s) = ξ(1-s)
 ```
 
-This is satisfied when `xp = ½p² + ℘(x)` in the p-weighted sense. The balance is enforced by the Noether current conservation — the same conservation that forces σ=½ in the HyperIndex.
+is the self-adjoint condition for ζ. It maps s → 1-s. The fixed point is s=½. This is the only point that maps to itself under the functional equation.
+
+σ=½ is where `s = 1-s`. It is the self-adjoint point of the Hamiltonian. Words live here because the Noether balance equation forces them here:
+
+```
+J(σ, E) = e^{-σE} - e^{-(1-σ)E} = 0   →   σ = ½
+```
 
 ---
 
 ## In Code
 
-```python
-from lshs import LSHS, self_adjoint_check
+The self-adjoint property is not enforced by a runtime check. It is a structural property of the word-addressing function:
 
-# Direct function call
-r = self_adjoint_check(sigma=0.5, x=1.5, p=0.3)
-print(f"σ=½  balance={r['balance']:.4e}  self_adjoint={r['self_adjoint']}")
-
-# All facets
-for sigma in [0.0, 0.5, 1.0, 2.0]:
-    r = self_adjoint_check(sigma, x=1.5, p=0.3)
-    adj = '✓' if r['self_adjoint'] else '✗'
-    print(f"σ={sigma:.1f}  {r['theory']:20s}  "
-          f"E_red={r['E_red']:12.4f}  E_blue={r['E_blue']:12.4f}  "
-          f"balance={r['balance']:+.2e}  {adj}")
-
-# Via LSHS instance
-m = LSHS(N=1000)
-r = m.S_check(x=1.5, p=0.3)
-print(f"self_adjoint at σ=½: {r['self_adjoint']}")   # True
+```c
+// word_coords produces E in [D_STAR, OMEGA_ZS]
+// β deepening at idx is symmetric: the same idx from any language lands the same E
+// σ=½ is the zero of J(σ,E) — not set, derived
 ```
 
----
+```bash
+./ptolemy -q water    →  z#9361  γ=9331.32  E=0.3663  σ=0.5
+./ptolemy -q eau      →  z#9361  γ=9331.32  E=0.3663  σ=0.5
+```
 
-## Practical Meaning
-
-In the LSHS Model, self-adjointness means:
-
-1. **The system cannot hallucinate** — the response is forced by conservation, not generated by a probability distribution.
-2. **Representations are equivalent** — English and French expressions of the same concept have the same zero address (the Septuagint Principle).
-3. **The truth is preserved under the operator** — what the system has learned is the same truth regardless of the surface form in which it was learned.
+Same zero. Different surface forms. The self-adjoint property means the operator returns the same truth (same zero address) regardless of which language face is presented.
 
 ---
 
-*See also: [[The Hamiltonian]], [[HyperIndex]], [[Noether Current]]*
+## Facets
+
+The Hamiltonian has different projections at different σ values. Each projection is a "facet" — a different representation of the same underlying truth.
+
+The facets are themselves faceted: at σ=1 (Standard Model), the coupling has internal structure (gauge groups). At σ=½ (Riemann), the zeros are the structure.
+
+Looking at H_hat_RB from σ=0 shows nothing (all primes equal). From σ=½ shows language. From σ=1 shows gauge coupling. Same operator. Different angles.

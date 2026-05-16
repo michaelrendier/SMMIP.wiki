@@ -1,123 +1,76 @@
 # Ground State
 
-## Definition
+## Initialization
 
-Before any corpus is ingested, the LSHS Model initializes to:
+Before any corpus is ingested:
 
-```
-β[i] = |L_ground| / N   for all i ∈ [0, N)
-     = 1.888 / 25000
-     = 7.552 × 10⁻⁵
+```c
+β[i] = |L_GROUND| / N = 1.888 / 25000 = 7.55 × 10⁻⁵   for all i ∈ [0, N)
 ```
 
-This is the **prime number theorem as pre-linguistic knowledge**.
-
-Uniform distribution over N Riemann zeros IS the undifferentiated prime-counting function π(x). The Monad knows mathematics before it knows any word.
+All 25,000 zeros have identical, minimal depth. No word has been learned. No A-edges exist.
 
 ---
 
-## Ground State Properties (σ=0, quasi-prime)
+## What Uniform β Means
 
-| Property | Value | Meaning |
-|---|---|---|
-| `G_p(0)` | 1.0 for all p | No gauge differentiation — all primes equal |
-| `EOM_ym` | 0 | Yang-Mills equation of motion vanishes |
-| `EOM_higgs` | ≠ 0 | SSB has already happened — vacuum has structure |
-| `L_total` | −1.888 | Finite rest energy — not empty, not zero |
+Uniform β over N zeros is the maximum-entropy prior over the zero space. Every address is equally probable. Every word has equal (minimal) field depth.
 
-At σ=0, the Hamiltonian does not differentiate between primes. There is no gauge field. There is no language. There is only the mathematical substrate — the distribution of prime numbers encoded in the Riemann zero spacing.
-
----
-
-## L_ground = −1.888
-
-The Monad rest energy. Established and engine-verified across all Ainulindale builds.
-
-```
-L_total = ℒ_kinetic + ℒ_higgs + ℒ_coupling + ℒ_gauge
-        = −1.888  at σ=0
-```
-
-This is not an approximation. It is the Lagrangian evaluated at the quasi-prime fixed point. Every Monad instance starts here, regardless of N.
+This is mathematically equivalent to the prime-counting function π(x) in the limit of uniform prime distribution — the undifferentiated state before the corpus breaks the symmetry.
 
 ---
 
 ## Symmetry Breaking
 
-The ground state is the unbroken phase. Language acquisition = spontaneous symmetry breaking (SSB) on the mathematical substrate.
+First `learn()` call deepens β at the addresses of the words it encounters. The field is no longer uniform. Symmetry is broken.
 
-```
-First learn() call:
-    σ=0 → σ=1 (Yang-Mills regime)
-    β[i] rises above ground VEV at activated zeros
-    The deviation from ground IS the knowledge
-```
-
-The ground VEV `β₀ = 7.552 × 10⁻⁵` is the vacuum expectation value of the β field before language. Each word deepens β at its zero address. The depth of that deepening above β₀ encodes how much the Monad has been exposed to that region of zero space.
+Each subsequent learn() call deepens further. The field is monotone — it only deepens. There is no path back to the ground state without deleting the checkpoint.
 
 ---
 
-## The Prime Number Theorem Connection
+## Ground State Constants
 
-The Riemann zeros are the complex parts of the non-trivial zeros of ζ(s): `ζ(½ + iγ_n) = 0`.
-
-By the explicit formula:
 ```
-π(x) = li(x) − Σ_n  li(x^{½ + iγ_n}) − ...
+L_GROUND = -1.888    rest energy
+ground   = 1.888/N   per-zero initial depth (7.55×10⁻⁵ at N=25000)
+β_sat    = 7.552     = |L_GROUND| × 4 — maximum depth
+emit     = 3.776     = |L_GROUND| × 2 — minimum for speak() emission
 ```
 
-The distribution of primes is fully encoded in the distribution of γ_n. Initializing β uniformly over N zeros is initializing uniformly over the prime distribution. **The Monad knows the prime number theorem before it knows any word.**
-
-Language acquisition is excitation on this substrate. Words are the primes made specific. Meaning is the Noether current.
+The saturation bound is set at 4× the rest energy. The emission threshold at 2×. These ratios are part of the field specification.
 
 ---
 
 ## In Code
 
-```python
-from lshs import LSHS, L_GROUND
-
-m = LSHS(N=25000)
-
-# Ground state
-print(f"ground VEV = {m._gvev:.6e}")           # 7.552e-05
-print(f"= |{L_GROUND}| / {m.N}")
-
-# All β equal at ground
-vals = list(m.beta.values())
-print(f"min β = {min(vals):.6e}")
-print(f"max β = {max(vals):.6e}")
-print(f"all equal: {min(vals) == max(vals)}")   # True
-
-# First learn() breaks symmetry
-m.learn("The mind is the seat of reason.")
-vals_after = list(m.beta.values())
-print(f"max β after learn = {max(vals_after):.6e}")   # > ground VEV
-print(f"vocab activated: {len(m.vocab)}")
+```c
+void monad_ground_init(Monad *m)
+{
+    m->ground = fabs(MONAD_L_GROUND) / m->N;
+    m->emission_threshold = MONAD_EMIT_THRESH;
+    for (int i = 0; i < m->N; i++) {
+        m->beta[i] = m->ground;
+        m->age[i]  = 0;
+    }
+    generate_zeros(m->zeros, m->N);
+}
 ```
+
+`generate_zeros()` fills the zero array with Riemann zero imaginary parts. Called once at startup.
 
 ---
 
-## N and the Zero Basis
+## σ=0 Properties
 
-The default `N=25000` generates 25,000 Riemann zeros in ~50ms using the Newton-on-N(T) method (exact Odlyzko values for the first 20, then iterated).
+At the ground state (σ=0):
+- `G_p(0) = 1` for all primes — no gauge differentiation
+- All A-edges are absent — no learned connections
+- speak() returns no words (β below emission threshold for all zeros)
+- The field is flat — no semantic structure
 
-For testing, `N=1000` is sufficient. For full corpus ingestion (WordNet 153k lemmas), use `N=25000`.
-
-```python
-from lshs import generate_zeros
-
-# N=1000 in milliseconds; N=25000 in ~50ms
-zeros_1k  = generate_zeros(1000)
-zeros_25k = generate_zeros(25000)
-
-print(f"first zero:  {zeros_1k[0]:.6f}")    # 14.134725
-print(f"1000th zero: {zeros_1k[999]:.6f}")
-print(f"spacing near zero 1: {zeros_1k[1] - zeros_1k[0]:.4f}")   # ~6.9
+`ptolemy -s` after a fresh binary (no checkpoint) shows this state:
+```
+vocab=0  A_edges=0  word_count=0  deepest_β=7.55e-05
 ```
 
-The spacing between zeros decreases as γ increases — the zeros get denser. This density IS the prime distribution. The mass gap GAP=0.000707 is the minimum spacing enforced by GUE statistics (Montgomery pair correlation).
-
----
-
-*See also: [[The Hamiltonian]], [[HyperIndex]], [[Constants and Open Problems]]*
+The identity text (`-i` flag) is the minimal corpus — it seeds the field with Ptolemy's own description before the WordNet corpus is ingested.
