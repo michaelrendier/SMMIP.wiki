@@ -37,7 +37,7 @@ cd PtolC && make
 | [[Two-Regime Architecture]] | Yang-Mills (learn) vs Noether (speak) — the mass gap |
 | [[Self-Adjoint]] | What self-adjoint means in this context |
 | [[Ground State]] | σ=0 initialization — uniform β before corpus |
-| [[Constants and Open Problems]] | Engineering constants and their roles in the code |
+| [[Constants]] | Engine constants — d* four values, GAP, N, φ, β bounds |
 | [[SMMIP Repository]] | Repo structure, releases, build instructions |
 
 ---

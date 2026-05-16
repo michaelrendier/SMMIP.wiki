@@ -11,7 +11,7 @@ E        =  D_STAR + seed × (OMEGA_ZS - D_STAR)    spectral energy in [0.246, 0
 σ        =  ½                                  forced by Noether balance
 ```
 
-`D_STAR = 0.24600` is the ℂ-projection of a 4-component object in radial complex spherical polar space. See [Constants](Constants-and-Open-Problems) for all four values and why each is necessary.
+`D_STAR = 0.24600` is the ℂ-projection of a 4-component object in radial complex spherical polar space. See [[Constants]] for all four values and why each is necessary.
 
 Every surface form maps to exactly one Riemann zero. The mapping is deterministic, bijective over the input space, and requires no lookup table.
 
