@@ -40,6 +40,7 @@ cd PtolC && make
 | [[Constants]] | Engine constants — d* four values, GAP, N, φ, β bounds |
 | [[SMMIP Repository]] | Repo structure, releases, build instructions |
 | [[Developer-Guide]] | Full onboarding — math, build, quality metrics, contributing |
+| [[Corpus-Inventory]] | Every file in the baseline ingest corpus; field state after full ingest |
 | [[The-Tower]] | Cayley-Dickson tower — operators becoming geometry, GR/QM as conjugate facets |
 | [[Excitations-Vacua-Fractal-Boundary]] | Words as field excitations, the Higgs mechanism in language, the Wick rotation |
 | [[i-Interiority-and-the-Origin-of-Meaning]] | i creates inside/outside — meaning is imaginary — QM inside, GR outside the wave |
