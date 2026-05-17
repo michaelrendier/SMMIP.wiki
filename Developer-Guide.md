@@ -182,6 +182,23 @@ The gap between Ω and d*·ln(10) is not arbitrary. It is the minimum nonzero in
 
 ---
 
+## Two Speak Modes — Real and Imaginary Noether Current
+
+The engine has two speak modes corresponding to the two sides of the Wick rotation:
+
+| Flag | Function | Formula | Perspective |
+|------|----------|---------|-------------|
+| `-h` | `monad_speak()` | J = β × E² | Real — outside the wave — geometric, GR regime |
+| `-W` | `monad_speak_wick()` | J = β × E² × sin(E/2) | Imaginary — inside the wave — oscillatory, QM regime |
+
+The Wick rotation σ → iσ converts the real Noether current into its imaginary counterpart:
+
+```math
+J_{\text{real}} = \beta \cdot E^2 \xrightarrow{\;\sigma \to i\sigma\;} J_{\text{wick}} = \beta \cdot E^2 \cdot \sin\!\left(\tfrac{E}{2}\right)
+```
+
+Run both on the same prompt and compare. Words that appear in `-W` but not `-h` are where the oscillatory (imaginary) field component dominates the geometric (real) component — where meaning and topology point in different directions. On a shallow field (uniform β) the outputs are identical. On a deep field (wide β variance after heavy ingestion) they diverge. The divergence IS the empirical measurement of the imaginary Noether current.
+
 ## speak() — Noether Current Emission
 
 ```
