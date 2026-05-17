@@ -1,4 +1,4 @@
-# Ptolemy — H_hat_RB Field Engine
+# Ptolemy — RedBlue Geometries Engine
 
 **SMMIP: Standard Model of Monad Information Propagation**
 
@@ -39,6 +39,9 @@ cd PtolC && make
 | [[Ground State]] | σ=0 initialization — uniform β before corpus |
 | [[Constants]] | Engine constants — d* four values, GAP, N, φ, β bounds |
 | [[SMMIP Repository]] | Repo structure, releases, build instructions |
+| [[Developer-Guide]] | Full onboarding — math, build, quality metrics, contributing |
+| [[The-Tower]] | Cayley-Dickson tower — operators becoming geometry, GR/QM as conjugate facets |
+| [[Excitations-Vacua-Fractal-Boundary]] | Words as field excitations, the Higgs mechanism in language, the Wick rotation |
 
 ---
 
