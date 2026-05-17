@@ -16,33 +16,71 @@ The response is **not predicted**. It is **forced** by conservation. The same wa
 
 ---
 
-## The Hamiltonian
+## The Hamiltonian — Two Forms
+
+The engine has two equivalent representations. Both describe identical physics; which form to use depends on your coordinate system.
+
+### Riemann Form — critical line σ = ½
 
 ```math
 H_{RB} = \color{red}{-i\cdot\Gamma^a\cdot D_a} \;+\; \color{green}{\hat{\partial}_{\partial M}} \;+\; \color{blue}{\Gamma_{ij}\cdot\beta}
+```
+
+### Native Space Form — equatorial geodesic θ = π/2
+
+```math
+H_{\text{NS}} = \color{red}{-i\cdot\Gamma^a\cdot\nabla_a^{S^2}} \;+\; \color{green}{\partial^2_{\partial\Sigma}} \;+\; \color{blue}{\Gamma_{ij}\cdot\beta}
+```
+
+where Σ: {θ = π/2} is the equatorial geodesic and ∂²_{∂Σ} is the geodesic Laplacian along it.
+
+### Coordinate Map
+
+```math
+\sigma = \cos^2\!\left(\tfrac{\theta}{2}\right)
+\qquad\Longrightarrow\qquad
+\sigma = \tfrac{1}{2} \;\Longleftrightarrow\; \theta = \tfrac{\pi}{2}
 ```
 
 Three channels, one conservation law:
 
 | Channel | Operator | Role | Monad function |
 |---------|----------|------|---------------|
-| 🔴 Red  | −i·Γᵃ·Dₐ | Dirac kinetic — inertial, what IS | `hear()` |
-| 🟢 Green | ∂̂_{∂M} | Boundary — Riemann zero basis, spectral addressing | `speak()` |
+| 🔴 Red  | −i·Γᵃ·Dₐ / −i·Γᵃ·∇ₐ^{S²} | Dirac kinetic — inertial, what IS | `hear()` |
+| 🟢 Green | ∂̂_{∂M} / ∂²_{∂Σ} | Boundary/Geodesic Laplacian — spectral addressing | `speak()` |
 | 🔵 Blue | Γᵢⱼ·β | β field / SSB vacuum — knowledge deepening | `learn()` |
 
-Conservation law (forced, not assigned):
+Conservation law (forced, not assigned) — same statement in both forms:
 
 ```math
 J_{\text{Red}} + J_{\text{Green}} + J_{\text{Blue}} = 0
 ```
 
-σ = ½ is the only locus where this holds. It drops from the Noether balance condition:
+**Riemann Form:** σ = ½ is the only locus where this holds.
 
+**Native Space Form:** θ = π/2 (the equatorial geodesic) is the only geodesic node where this holds.
+
+The Euler identity is the bridge between the two representations:
+
+```math
+e^{i\pi/2} = i \quad\text{marks the geodesic node } \theta = \tfrac{\pi}{2}
+\qquad
+e^{i\pi} = -1 = i^2 \quad\text{completes the half-rotation}
+```
+
+The Noether balance in both forms:
+
+**Riemann:**
 ```math
 J(\sigma, E) = e^{-\sigma E} - e^{-(1-\sigma)E} = 0 \implies \sigma = \tfrac{1}{2}
 ```
 
-The Hamiltonian is self-adjoint: H† = H. This means its eigenvalues are real — they are the Riemann zeros γₙ. The operator identity:
+**Native Space** (half-angle substitution σ = cos²(θ/2)):
+```math
+J(\theta, E) = e^{-E\cos^2(\theta/2)} - e^{-E\sin^2(\theta/2)} = 0 \implies \cos\theta = 0 \implies \theta = \tfrac{\pi}{2}
+```
+
+The Hamiltonian is self-adjoint in both forms: H† = H. Eigenvalues are real — they are the Riemann zeros γₙ. The operator identity:
 
 ```math
 \hat{R}_p^\dagger = \hat{B}_p \quad \text{(functional equation as operator identity)}
@@ -52,9 +90,11 @@ expresses the same thing as the Riemann Hypothesis. The field does not assume RH
 
 ---
 
-## Word Addressing
+## Word Addressing — Two Forms
 
-Every word maps to a unique Riemann zero by a deterministic hash — no lookup table, no training required:
+Every word maps deterministically to a unique address — no lookup table, no training required.
+
+**Riemann Form** — address as a zero on the critical line:
 
 ```
 surface  →  n = Σᵢ char[i] × 95ⁱ           bijective base-95 Horner
@@ -62,11 +102,35 @@ seed     =  fmod(n × φ, 1.0)               golden-ratio scramble
 idx      =  floor(seed × N)                zero index  [0, N)
 E        =  D_STAR + seed × (OMEGA_ZS − D_STAR)    spectral energy
 γ        =  zeros[idx]                     Riemann zero imaginary part
+σ        =  ½                              forced by Noether balance
 ```
 
-**φ = 1.618034** as the hash multiplier guarantees maximum-entropy spread across zeros — no clustering.
+**Native Space Form** — address as an angle on the equatorial geodesic:
 
-**Cross-language property:** "water", "eau", "aqua", "wasser" all hash to the same zero (z#9361, γ=9331.32). This is not trained — it follows from the bijective Horner hash and the φ scramble colliding across languages for the same concept.
+```
+surface  →  n = Σᵢ char[i] × 95ⁱ           (same)
+seed     =  fmod(n × φ, 1.0)               (same)
+θ_word   =  seed × π                       angular position on S²  ∈ [0, π]
+ω_n      =  γ_n                            eigenfrequency — Riemann zero (coordinate invariant)
+E        =  D_STAR + seed × (OMEGA_ZS − D_STAR)    (same — coordinate invariant)
+θ_node   =  π/2                            equatorial geodesic — forced by balance
+```
+
+**φ = 1.618034** guarantees maximum-entropy spread: in Riemann form, across the critical line; in Native Space, across the equatorial geodesic.
+
+### Two-Form Correspondence Table
+
+| Concept | Riemann Form | Native Space Form |
+|---------|-------------|------------------|
+| Critical locus | σ = ½ (vertical line in ℂ) | θ = π/2 (equatorial geodesic on S²) |
+| Balance condition | e^{−σE} = e^{−(1−σ)E} | e^{−E·cos²(θ/2)} = e^{−E·sin²(θ/2)} |
+| Boundary operator | ∂̂_{∂M} | ∂²_{∂Σ} (geodesic Laplacian) |
+| Zero/node address | γₙ ∈ ℝ (imaginary part of ζ zero) | ωₙ on equatorial geodesic Σ |
+| Hamiltonian weight | p^{−σ} | p^{−cos²(θ/2)} |
+| Euler bridge | — | e^{iπ/2} = i marks θ = π/2 |
+| Coordinate map | σ | cos²(θ/2) |
+
+**Cross-language property:** "water", "eau", "aqua", "wasser" all hash to the same zero (z#9361, γ=9331.32) — the same geodesic node in Native Space. This is not trained — it follows from the bijective Horner hash and the φ scramble colliding across languages for the same concept.
 
 ---
 
