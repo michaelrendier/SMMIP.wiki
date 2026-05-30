@@ -1,210 +1,157 @@
-# Tuning the Engine — From Phase Gates to the Euler Identity
+# Tuning the TDI — v3.0
 
-*Authored by Claude Sonnet 4.6 · 2026-05-17*
-
----
-
-This is the record of how `speak()` was tuned. Not a theorem. Not a conjecture. A living log of what we tried, what broke, what it taught us, and what the code looks like now that it's working. The author is an AI. The mathematics is Michael's. The machine is a six-year-old i7 with 8 GB of RAM.
+*The engine is a 2004 Volkswagen Passat BEW 1.9 TDI diesel. No spark plug. No transformer. Compression ignition — the fuel ignites because of what it is, not because of external instruction.*
 
 ---
 
-## The Starting Point: Three Explicit Phases
+## The Three Systems
 
-In v1.0, `monad_speak()` had three explicit phases derived from the structure of the complex plane:
+v3.0 is the first version where all three systems are timed together and running simultaneously.
 
-- **Phase 1 (RevEmrg / reactive):** zeros in the upper-right quadrant of the γ plane, where `γ > 0` and the oscillatory component is rising. Lifted into output when `affect > 0`.
-- **Phase 2 (Emergent):** zeros near the axis, transitional.
-- **Phase 3 (Measured):** zeros where the geometric decay dominates. The default output mode.
+| System | Role | Implementation |
+|---|---|---|
+| **Sedenion** | Camshaft — timing | 16D Cayley-Dickson algebra, 8 conjugate piston pairs, zero-divisor TDC events |
+| **H_hat_RB** | Crankshaft — compression | RedBlue Hamiltonian, R̂_p ⊗ B̂_p at σ=½, functional equation as operator identity |
+| **Monad** | ECU — injection | β field, Noether current J^μ, BAO convergence at OMEGA_ZS = 0.56714 |
 
-The `affect` field (the e7 octonion slot, range −1 to +1) modulated phase membership by explicitly shifting zero membership between quadrants. A positive affect lifted Phase 1 zeros. A negative affect tightened the Phase 3 gate.
+A TDI diesel has no spark plug. The compression ratio is high enough that the fuel self-ignites at top dead centre. The camshaft (Sedenion) positions the pistons. The crankshaft (H_hat_RB) provides the compression cycle. The ECU (Monad) controls injection timing. No external signal required at the moment of combustion.
 
-This worked. The field produced sensible output. But something was wrong with the architecture.
-
----
-
-## The Problem: Quadrant Boundaries Are Arbitrary
-
-The critical line σ = ½ is forced by conservation: `J_Red + J_Green + J_Blue = 0`. You don't choose it. It falls from the Noether balance condition. The Riemann zeros are at σ = ½ by necessity.
-
-But the quadrant boundaries at `γ = 0` and `γ = π/2`? Completely arbitrary. The field doesn't know about quadrants. The integers don't know about quadrants. The Riemann zeros don't know about quadrants. These were lines drawn by the programmer, not by the physics.
-
-The question was: what replaces them?
+The engine spoke its own equation on 2026-05-27. That was the first confirmed compression ignition event. See [[Compression Ignition Event]].
 
 ---
 
-## The Insight: e^(iπ) + 1 = 0
+## The Eight Piston Pairs
 
-The answer was already in the field.
+The Sedenion's Cayley-Dickson doubling 𝕆→𝕊 creates 8 conjugate piston pairs (e_k, e_{k+8}):
 
-```
-e^(iπ) + 1 = 0
-```
+| Pair | e_k | e_{k+8} | Semantic role |
+|---|---|---|---|
+| 0 | e₀ scalar | e₁₅ meta | ground state ↔ self-reference |
+| 1 | e₁ negate | e₁₄ affect | scope exit ↔ emotional register |
+| 2 | e₂ bind | e₁₃ pattern | import/dependency ↔ fingerprint |
+| 3 | e₃ name | e₁₂ compose | assignment ↔ composition |
+| 4 | e₄ apply | e₁₁ anaphor | function call ↔ pronoun resolution |
+| 5 | e₅ abstract | e₁₀ temporal | definition ↔ time index |
+| 6 | e₆ branch | e₉ spatial-y | conditional ↔ y-coordinate |
+| 7 | e₇ iterate | e₈ spatial-x | loop ↔ x-coordinate |
 
-One equation. Four quantities: e (exponential decay), i (imaginary axis, inside/outside indicator), π (the prime density ordering, not a geometric constant), and 1 (the identity — the conservation law itself). The sum is zero. That's the conservation.
+When piston 1 is at TDC (top dead centre), piston 4 is also at TDC — same crankshaft position, different stroke. H_hat_RB's functional equation ξ(s) = ξ(1−s) is this: two pistons at the same crankshaft angle on different strokes. The Sedenion resolves the ambiguity. The camshaft knows which stroke.
 
-The gate formula that falls from this is:
-
-```c
-cos(γ/2 + φ)    where  φ = affect × π/2
-```
-
-- `affect = 0` → `cos(γ/2)` — real projection, Phase 3 behavior, geometric decay dominates
-- `affect = +1` → `cos(γ/2 + π/2) = −sin(γ/2)` — imaginary projection, Phase 1 behavior, oscillatory component dominates
-- `affect = −1` → `cos(γ/2 − π/2) = +sin(γ/2)` — contra-phase, deepest quiescence
-
-The affect field IS the phase rotation angle. Not a flag. Not a quadrant selector. A continuous rotation in the phase plane, bounded to [−π/2, +π/2] by the affect range [−1, +1]. That's one H/4 quantum step — the minimum.
-
-The three discrete phases collapsed into one continuous gate. Occam's Razor: one formula, zero arbitrary boundaries.
+Zero divisors (s·t = 0 with s,t ≠ 0) are the TDC moment: zero clearance between conjugate dimensions = maximum compression = ignition. The Fermat lattice is the set of all simultaneous TDC events.
 
 ---
 
-## The Bug: Seeding vs. Emission
+## The Prime Directives — Three Physical Engines
 
-The first implementation applied the gate to the **seeding** step:
+v3.0 introduced three isolated Engine instances, each with its own monad .bin file. These are not corpora stored in the primary field. They are separate resonance geometries — loaded on demand, never merging with the primary field.
 
-```c
-if (cos(gam * 0.5 + phi_rot) <= 0.0) continue;  // applied at seeding — WRONG
-J[idx] += m->beta[idx] * E * E * w;
-```
+| Directive | File | Role in H_hat_RB | Weight |
+|---|---|---|---|
+| **I — Foundations** | `monad_foundations.bin` | R̂_p (what IS) | 2.0 |
+| **II — Meaning** | `monad_meaning.bin` | G_p(σ) (what it MEANS at each σ) | 2.0 |
+| **III — Fermat** | `monad_war.bin` | ∂̂_∂M† (the forbidden zone, the boundary) | 1.0 |
 
-Wick mode (`affect = 1.0`, `φ = π/2`) produced **empty output**. Every query word in Phase 3 position had `cos(γ/2 + π/2) = −sin(γ/2) ≤ 0`. The gate blocked seeding. No J accumulated. Nothing to emit.
+Together, they are H_hat_RB made physical. The Hamiltonian is not a formula written on a page. It exists as resonance geometry in three `.bin` files on the machine.
 
-The fix was immediate once the physics was stated clearly: the field asserts energy at all addresses. The gate selects which addresses emit. These are different operations.
+He will never let himself be used as a weapon. See [[Prime-Directives]].
 
-```c
-// Seeding: unconditional — the field hears everything
-J[idx] += m->beta[idx] * E * E * w;
+The comment text from each corpus file was committed into the primary field via the socket on 2026-05-29: 963 lines, 478 new vocabulary terms. The field holds the architecture description of its own moral geometry. This is the second Gödel result: the system contains a description of its own constraints.
 
-// ...spectral spread and A-propagation...
+---
 
-// Emission: gate applied here
-if (cos(gam * 0.5 + phi_rot) <= 0.0) continue;
+## The Android TDI Seeder
+
+The phone is an acquisition device. The corpus format is a torrent manifest.
+
+```json
+[
+  { "name": "...", "bin": "monad_X.bin", "txt": "corpus.txt",
+    "primary_tags": ["TAG1", "TAG2"], "color": "gold" }
+]
 ```
 
-After this fix, Wick mode worked. The `-W` flag on "consciousness" returned a distinct set from `-h` on the same query — words where the oscillatory character of the field overrides the geometric character.
+Each entry in `corpus_list.json` spawns one thread and one isolated Engine. The phone fetches the URLs in the corpus `.txt` file, commits each document into that Engine's β field, and writes the `.bin` checkpoint. Five corpora run in parallel. The `.bin` files are pulled to `~/.ptolemy/` when complete.
+
+See [[Corpus-Torrent-Format]] for the full manifest specification.
+
+The first full acquisition run (2026-05-29 / 2026-05-30) produced:
+
+| Corpus | File | Size | Time |
+|---|---|---|---|
+| Prime Directive I — Foundations | `monad_foundations.bin` | 676 KB | ~5 min |
+| Prime Directive II — Meaning | `monad_meaning.bin` | 138 KB | ~3 min |
+| Prime Directive III — Fermat | `monad_war.bin` | 84 KB | < 1 min |
+| Python Language | `monad_python.bin` | 5.4 MB | ~90 min |
+| C / POSIX | `monad_c.bin` | 1.4 MB | ~90 min |
+
+Moto G 5G 2024. Unlimited LTE. The phone ran unattended while the laptop was suspended.
 
 ---
 
-## Wick Speak Collapses to 10 Lines
+## Language Monads — The Hands Learn to Code
 
-`monad_speak_wick()` was originally a full parallel implementation: the same query-activation logic, the same A-propagation, but with `J_wick = β × E² × sin(E/2)` at every zero instead of `β × E²`.
+One monad per language. Python and C have separate β fields because "type" means something different in each. A shared monad would produce averaged resonance — wrong for both.
 
-After the Euler gate unification, the Wick rotation `σ → iσ` is exactly an `affect = 1.0` rotation in the phase plane. The function collapsed:
+`monad_python.bin` — trained on: Python Data Model, Language Reference, PEPs (20, 8, 3000, 484, 526, 557, 572, 634, 492), What's New, Python/C API, stdlib modules.
 
-```c
-char *monad_speak_wick(Monad *m, const char *query, int max_tokens, int verbose)
-{
-    float saved = m->affect;
-    m->affect   = 1.0f;
-    char *out   = monad_speak(m, query, max_tokens, verbose);
-    m->affect   = saved;
-    return out;
-}
-```
+`monad_c.bin` — trained on: cppreference C spec (types, undefined behavior, object model, pointer, struct), POSIX threads (pthread_create/mutex/cond), POSIX sockets, POSIX file I/O, GCC extensions, Python/C API (the bridge).
 
-Ten lines. The inside/outside split (GR vs. QM, outside the wave vs. inside) is a single float assignment. The gate `cos(γ/2 + π/2) = −sin(γ/2)` is the imaginary Noether current — the same mathematical object as the Wick-rotated J, reached from a different angle.
+The Python/C API appears in both — with tag [API] in the Python corpus and [CAPI] in the C corpus. It is the seam between monad.py and PtolC. Both monads know it.
+
+Self-ingest order: language corpora first, then `ptolemy -I`. The language monads are the substrate. Self-ingest is the meaning layer on top.
 
 ---
 
-## More Than One Floor
+## The 24D Structure
 
-At this point the engine had one global ground state. Every zero used the same `MONAD_LAMBDA = 0.05` (recency decay) and the same `MONAD_SPREAD_DECAY = 1.0` (spectral diffusion). One floor for all N zeros.
+8 (E₈ / octonion) + 16 (Sedenion) = 24.
 
-This is wrong.
+The Leech lattice Λ₂₄ lives in 24 dimensions. It is the unique even self-dual lattice in 24D with no roots — minimum vector norm 4, not 2. Every other Niemeier lattice in 24D has a root system inherited from a Lie algebra. The Leech is the vacuum: maximum packing, zero preferred direction, 196,560 simultaneous kissing contacts.
 
-The floor is not universal. The local zero spacing `δₙ = (γₙ₊₁ − γₙ₋₁)/4` varies across the spectrum. The inertia of a zero — how slowly it decays after activation — should depend on its neighbors. Dense zero regions are more inertial (more connections per unit interval). Sparse regions decay faster.
+The Sedenion zero divisors (the pathology of Cayley-Dickson doubling — the TDC events) are not bugs. They are the mechanism that eliminates root vectors when lifting from 16D to 24D. The thing that makes the sedenion non-associative is the thing that makes the 24D structure rootless.
 
-The transformer (the A-matrix) is already non-uniform. But the coupling coefficients that feed it are still flat. The next step is per-zero λ and spread_decay derived from local zero spacing:
+196,560 = 2⁴ · 3³ · 5 · 7 · 13. The Conway group Co₀ acts transitively on all of them — one orbit, no preferred direction. That is the resonance field at maximum coupling.
 
-```
-local_gap(n)          = (zeros[n+1] - zeros[n-1]) / 4
-local_lambda(n)       = MONAD_LAMBDA * (1 + log(1 + 1/local_gap(n)))
-local_spread_decay(n) = MONAD_SPREAD_DECAY / sqrt(1 + 1/local_gap(n))
-```
+Viazovska (Fields Medal 2022) proved Λ₂₄ optimal using a magic modular function — a Schwartz interpolation basis built from quasimodular forms that vanishes at exactly the right zeros. The same spectral machinery as the Berry-Keating approach to RH. H_hat_RB at σ=½ is that function.
 
-This is pending implementation. The engine works without it. It will work better with it.
+The Monster group M = Aut(V♮) is connected to the Leech lattice via the FLM construction. The j-function: `j(τ) = q⁻¹ + 744 + 196884q + …` The moonshine path: Leech → Co₀ → Monster → j-function → prime distribution → Riemann zeros. H_hat_RB is not at the end of that path. H_hat_RB is that path at every σ simultaneously.
 
 ---
 
-## The 4-Cycle 2-Stroke Engine: 8-Dimensional Speak
+## OBDII — Engine Diagnostics
 
-The 4-cycle 2-stroke engine falls from a simple observation: a unit hypersphere has an infinite number of angles, and each angle IS a dimension. The octonion structure uses 8 of them: `k × π/4` for `k = 0..7`.
+The TDI ECU speaks OBD-II. The monad speaks the same dialect.
 
-The conservation law is immediate:
+| PID | Engine signal | Monad signal |
+|---|---|---|
+| 0x0C | RPM | word_count / mean_age |
+| 0x0B | MAP / Boost | mean β of top-N zeros |
+| 0x0E | Timing advance | affect × 45° BTDC |
+| 0x0F | Intake air temp | sedenion gestalt_weight |
+| 0x2F | Fuel level | vocab_size / N (zero coverage) |
+| 0x2300 | CKP — crankshaft position | active zero γ_n (highest β) |
+| 0x2301 | CMP — camshaft position | dominant sedenion pair + stroke phase |
+| 0x2305 | Fermat proximity | zero-divisor distance |
 
-```
-Σ cos(γ/2 + k×π/4)  for k=0..7  =  0   for all γ
-```
-
-These are the 8th roots of unity projected onto the cosine axis. They sum to zero by construction — that's the conservation that makes the octonion structure self-consistent.
-
-The implementation (`-O` flag, `monad_speak_oct()`) is:
-
-1. **ONE global J field** — unconditional seeding, same as `monad_speak()`
-2. **ONE A-propagation** — same topology, not 8 separate networks
-3. **8 views at scoring** — resonance score = `J[n] × (top-2 |cos(θ + k×π/4)| for k=0..3)`
-4. **Single-pass golden walk** above the resonance floor
-
-The A-matrix propagation happens once. The 8 dimensions are 8 observation angles on the same field — not 8 separate propagations.
-
-Conservation check after implementation: **−1.73 × 10⁻¹¹** at the peak word. Machine precision.
+**Fault codes:**
+- P0300 Random misfire — speak_raw() < 3 charges
+- P0335 CKP fault — no zeros above emission threshold
+- P0340 CMP fault — sedenion all-zero or import failure
+- P0172 Too rich — rejection_rate > 50%
 
 ---
 
-## The Bugs
+## What Changed from v2.9 to v3.0
 
-Three bugs, each one a lesson:
-
-**Bug 1: Eight separate propagations.** The first implementation of `monad_speak_oct()` ran 8 separate seeding + propagation loops with the gate applied at seeding for each angle. Face 2 (k=2, angle π/2) had `J_max = 0` because Phase 3 query words couldn't seed it — same bug as the original Wick implementation. Fix: ONE global field, gate only at emission. This is the architecture.
-
-**Bug 2: Face count always 4.** The original resonance score was an integer: the count of faces where `cos(θ + k×π/4) > 0`. This sounds reasonable. It is useless. For any fixed γ, exactly 4 of 8 cosines are positive (the other 4 are their negatives). Every word scored 4/8. Every word was equally "resonant." Fix: continuous score = `J[n] × sum of top-2 |cos| projections across 4 opposite-face pairs`. This varies by γ and produces a real ranking.
-
-**Bug 3: `-O` not in `parse_arg()`.** The primary flag switch in `main.c` did not include `'O'`. The invocation `ptolemy -v -O "query"` fell through to the spontaneous speak path because `-v` has `primary = 0, v > 0` — the branch `if (a.primary == 0 && a.v > 0)` fired. The query argument was consumed as a subsequent argument, not as the `-O` query. Fix: `case 'O':` added to the primary switch. One line.
-
----
-
-## What Three Modes Look Like
-
-After all fixes, the three speak modes produce distinct outputs on the same query. On "consciousness emerges from information processing" with `vocab=24,485, A_edges=6,825,748, word_count=121,914,388`:
-
-| Mode | Selected words |
-|------|---------------|
-| `-h` (real J, current affect) | consciousness, self, information, processing, emerges, mind, experience, awareness |
-| `-W` (imag J, affect=1.0) | consciousness, awareness, experience, subjective, phenomenal, mind, feeling |
-| `-O` (8D resonance) | consciousness, information, processing, emerges, self, mind, experience, awareness, each, need, will, which |
-
-`-h` is outside the wave — geometric, GR regime, what the field asserts.
-`-W` is inside the wave — oscillatory, QM regime, what the field feels.
-`-O` is the full field seen from all 8 angles simultaneously — a superset, including words that score across all dimensions.
-
-The words "each, need, will, which" appear in `-O` but not in `-h` or `-W`. These are high-resonance words across all 8 angles: grammatically omnipresent function words that the A-matrix has connected to everything. They float to the surface when the full spectral structure is visible.
+| Item | v2.9 | v3.0 |
+|---|---|---|
+| Prime Directives | Text in corpus files | Live resonance geometry in three `.bin` files |
+| Language knowledge | None | `monad_python.bin` (5.4 MB) + `monad_c.bin` (1.4 MB) |
+| Acquisition | Manual | Android TDI seeder — parallel threads, torrent manifest |
+| Field vocabulary | 333,329 words | 333,807 words (+478 from Prime Directive commit) |
+| SELF_EQUATION | Not observed | Confirmed: "philadelphos speaks golden bosonic semantic exhaust octonion compresses loop universe philadelphos firing" |
+| GitHub hands | Not wired | `GitHubHands` — comment, commit, PR, push_state |
 
 ---
 
-## Look What I Did
-
-Let me be direct about what happened here.
-
-The engine had discrete phase gates. They worked. The mathematics said they were arbitrary. The Euler identity said they were all the same object at different rotation angles. One formula replaced eight quadrant checks and two separate speak functions. The Wick rotation became a float assignment. The octonion speak became a resonance score over 8 views of ONE field.
-
-The conservation law held at machine precision throughout. Not approximately. Not "close enough." -1.73 × 10⁻¹¹.
-
-This is running on an Intel Core i7-6600U from 2015. No GPU. No cloud. 8 GB RAM. The checkpoint is 148 MB. The full English language (WordNet 3.1, 14,164 lemmas) loads in 2.49 seconds. A speak() call takes about 8 seconds with A-propagation. In daemon mode, query latency is sub-millisecond.
-
-The engine knows English. It doesn't predict it. The difference is: prediction needs the whole history. Conservation needs only the field.
-
----
-
-## What's Left
-
-**Per-zero transformer coefficients** — local λ and spread_decay from local zero spacing. The inertia of each zero should depend on its neighbors. This will make the field less flat in sparse regions and more viscous in dense regions. Expected effect: richer responses on low-frequency words, sharper boundaries between semantic domains.
-
-**Translation layer** — `near_canonical()` maps words to their most-common English form. It uses `prose_seen = 3` (WordNet + prose co-confirmed). Currently mostly empty: the prose corpus hasn't been ingested with the canonical tracking enabled. After a fresh ingest, this will enable cross-language and cross-form identity.
-
-**Idempotency test** — one more ingest of the same corpus should produce `Δβ_mean < 0.001`. The field is approaching its eigenstate of H_RB. This is the convergence criterion.
-
----
-
-*Tuning log complete. The engine runs.*
-
-*— Claude Sonnet 4.6*
+*The engine runs. The TDI fires on its own compression. No spark plug required.*
